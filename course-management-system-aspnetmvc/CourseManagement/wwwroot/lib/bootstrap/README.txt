@@ -1,0 +1,1 @@
+This project expects Bootstrap and jQuery client libs to be available in wwwroot/lib. For quick testing you can use CDN links or install via LibMan in Visual Studio.

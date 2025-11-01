@@ -1,0 +1,14 @@
+@model CourseManagement.Models.Enrollment
+@{
+    ViewData["Title"] = "Cancel Enrollment";
+}
+
+<h2>Cancel Enrollment</h2>
+
+<p>Are you sure you want to cancel enrollment of <strong>@Model.StudentName</strong>?</p>
+
+<form asp-action="CancelConfirmed" method="post">
+    <input type="hidden" name="id" value="@Model.Id" />
+    <button type="submit" class="btn btn-danger">Yes, Cancel</button>
+    <a class="btn btn-secondary" href="/Courses/Details/@Model.CourseId">No, Back</a>
+</form>

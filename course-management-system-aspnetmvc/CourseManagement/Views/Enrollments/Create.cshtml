@@ -1,0 +1,25 @@
+@model CourseManagement.Models.Enrollment
+@{
+    ViewData["Title"] = "Enroll Student";
+    var course = ViewBag.Course as CourseManagement.Models.Course;
+}
+
+<h2>Enroll in @course?.Title</h2>
+
+<form asp-action="Create" method="post">
+    <input type="hidden" asp-for="CourseId" />
+    <div class="mb-3">
+        <label class="form-label">Student Name</label>
+        <input asp-for="StudentName" class="form-control" />
+        <span asp-validation-for="StudentName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Student Email</label>
+        <input asp-for="StudentEmail" class="form-control" />
+        <span asp-validation-for="StudentEmail" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Enroll</button>
+    <a class="btn btn-secondary" href="/Courses/Details/@Model.CourseId">Cancel</a>
+</form>
+
+<partial name="_ValidationScriptsPartial" />

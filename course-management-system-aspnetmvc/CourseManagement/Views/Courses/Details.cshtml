@@ -1,0 +1,35 @@
+@model CourseManagement.Models.Course
+@{
+    ViewData["Title"] = "Course Details";
+    var enrollments = ViewBag.Enrollments as IEnumerable<CourseManagement.Models.Enrollment>;
+}
+
+<h2>@Model.Title</h2>
+<p>@Model.Description</p>
+<p><strong>Duration:</strong> @Model.DurationWeeks weeks</p>
+
+<h4>Enrollments</h4>
+<p><a class="btn btn-primary" href="/Enrollments/Create?courseId=@Model.Id">Enroll Student</a></p>
+
+<table class="table">
+    <thead><tr><th>#</th><th>Student</th><th>Email</th><th>Date</th><th></th></tr></thead>
+    <tbody>
+    @if (enrollments != null)
+    {
+        foreach(var e in enrollments)
+        {
+            <tr>
+                <td>@e.Id</td>
+                <td>@e.StudentName</td>
+                <td>@e.StudentEmail</td>
+                <td>@e.EnrolledOn.ToShortDateString()</td>
+                <td>
+                    <a class="btn btn-sm btn-danger" href="/Enrollments/Cancel/@e.Id">Cancel</a>
+                </td>
+            </tr>
+        }
+    }
+    </tbody>
+</table>
+
+<a class="btn btn-secondary" href="/Courses">Back</a>

@@ -1,0 +1,25 @@
+@model IEnumerable<CourseManagement.Models.Enrollment>
+@{
+    ViewData["Title"] = "Enrollments";
+}
+
+<h1>Enrollments</h1>
+
+<table class="table table-striped">
+    <thead><tr><th>#</th><th>Student</th><th>Email</th><th>Course Id</th><th>Date</th><th></th></tr></thead>
+    <tbody>
+    @foreach(var e in Model)
+    {
+        <tr>
+            <td>@e.Id</td>
+            <td>@e.StudentName</td>
+            <td>@e.StudentEmail</td>
+            <td>@e.CourseId</td>
+            <td>@e.EnrolledOn.ToShortDateString()</td>
+            <td>
+                <a class="btn btn-sm btn-danger" href="/Enrollments/Cancel/@e.Id">Cancel</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

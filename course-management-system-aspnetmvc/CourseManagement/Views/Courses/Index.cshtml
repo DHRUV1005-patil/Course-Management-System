@@ -1,0 +1,27 @@
+@model IEnumerable<CourseManagement.Models.Course>
+@{
+    ViewData["Title"] = "Courses";
+}
+
+<h1>Courses</h1>
+
+<p><a class="btn btn-primary" href="/Courses/Create">Create Course</a></p>
+
+<table class="table table-striped">
+    <thead><tr><th>#</th><th>Title</th><th>Duration (weeks)</th><th></th></tr></thead>
+    <tbody>
+    @foreach(var c in Model)
+    {
+        <tr>
+            <td>@c.Id</td>
+            <td>@c.Title</td>
+            <td>@c.DurationWeeks</td>
+            <td>
+                <a class="btn btn-sm btn-info" href="/Courses/Details/@c.Id">Details</a>
+                <a class="btn btn-sm btn-warning" href="/Courses/Edit/@c.Id">Edit</a>
+                <a class="btn btn-sm btn-danger" href="/Courses/Delete/@c.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
